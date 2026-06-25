@@ -1,0 +1,24 @@
+### Đăng nhập
+POST http://localhost:8084/api/elearning/auth/login
+Content-Type: application/json
+
+{
+  "email": "student1@example.com",
+  "password": "123456"
+}
+
+### Xem tiến độ học tập
+GET http://localhost:8084/api/elearning/study/my-progress
+Authorization: Bearer {{accessToken}}
+
+### Nhận chứng chỉ cho khóa đã hoàn thành
+POST http://localhost:8084/api/elearning/study/1/claim-certificate
+Authorization: Bearer {{accessToken}}
+
+### Đăng xuất
+POST http://localhost:8084/api/elearning/auth/logout
+Authorization: Bearer {{accessToken}}
+
+### Dùng lại token cũ, mong đợi 401
+POST http://localhost:8084/api/elearning/study/1/claim-certificate
+Authorization: Bearer {{accessToken}}
